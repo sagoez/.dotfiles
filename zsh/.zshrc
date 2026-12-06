@@ -4,12 +4,13 @@ fi
 
 if [ $(uname) = "Darwin" ]; then
     export PATH="/opt/homebrew/bin:$PATH"
+    export PATH="/opt/homebrew/opt/mariadb@10.6/bin:$PATH"
 fi
 
 # GpG agent
 gpgconf --launch gpg-agent
 
-plugins=( git fast-syntax-highlighting zsh-autosuggestions git-open direnv fzf )
+plugins=( git fast-syntax-highlighting zsh-autosuggestions direnv fzf )
 
 source $ZSH/oh-my-zsh.sh
 
@@ -22,7 +23,6 @@ fi
 if [ -x "$(command -v bat)" ]; then
     alias cat="bat"
 fi
-
 
 # =============================================================================
 #
@@ -138,25 +138,38 @@ if [[ -o zle ]]; then
     [[ "${+functions[compdef]}" -ne 0 ]] && \compdef __zoxide_z_complete z
 fi
 
-if [[ -d "$HOME/.atuin/bin" ]]; then
-  . "$HOME/.atuin/bin/env"
-  eval "$(atuin init zsh --disable-ctrl-r)"
-  bindkey '^a' atuin-search
-  bindkey '^[[A' atuin-up-search
-  bindkey '^[OA' atuin-up-search
-fi
-
 source $HOME/.zshalias
 
-# The next line updates PATH for the Google Cloud SDK.
-export PATH="$HOMEBREW_PREFIX/share/google-cloud-sdk/bin/:$PATH"
+[ -n "$HOMEBREW_PREFIX" ] && [ -s "$HOMEBREW_PREFIX/opt/jabba/jabba.sh" ] && . "$HOMEBREW_PREFIX/opt/jabba/jabba.sh"
 
-# pnpm
-export PNPM_HOME="$HOME/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
-# pnpm end
+# gcloud components (gke-gcloud-auth-plugin etc.); the cask only links gcloud, gsutil and bq
+[ -n "$HOMEBREW_PREFIX" ] && [ -d "$HOMEBREW_PREFIX/share/google-cloud-sdk/bin" ] && export PATH="$HOMEBREW_PREFIX/share/google-cloud-sdk/bin:$PATH"
 
-[ -s "$HOMEBREW_PREFIX/opt/jabba/jabba.sh" ] && . "$HOMEBREW_PREFIX/opt/jabba/jabba.sh"
+# pnpm globals
+if [ -d "$HOME/Library/pnpm" ]; then
+  export PNPM_HOME="$HOME/Library/pnpm"
+  case ":$PATH:" in
+    *":$PNPM_HOME:"*) ;;
+    *) export PATH="$PNPM_HOME:$PATH" ;;
+  esac
+fi
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+export GPG_TTY=$(tty)
+
+# Android SDK
+if [ $(uname) = "Darwin" ]; then
+    export ANDROID_HOME=$HOME/Library/Android/sdk
+else
+    export ANDROID_HOME=$HOME/Android/Sdk
+fi
+export PATH=$PATH:$ANDROID_HOME/emulator
+export PATH=$PATH:$ANDROID_HOME/tools
+export PATH=$PATH:$ANDROID_HOME/tools/bin
+export PATH=$PATH:$ANDROID_HOME/platform-tools
+
+# mise activate hook
+command -v mise >/dev/null && eval "$(mise activate zsh)"

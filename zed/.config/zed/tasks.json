@@ -1,4 +1,3 @@
-// Project tasks configuration. See https://zed.dev/docs/tasks for documentation.
 [
   {
     "label": "Lazygit",
@@ -8,24 +7,36 @@
     "use_new_terminal": true,
     "allow_concurrent_runs": false,
     "reveal_target": "center",
-    "hide": "on_success",
+    "hide": "on_success"
   },
   {
     "label": "List TODOs",
     "command": "tt",
-    "args": ["scan", "$ZED_WORKTREE_ROOT"],
-    "reveal": "always",
+    "args": [
+      "scan",
+      "$ZED_WORKTREE_ROOT"
+    ],
+    "reveal": "always"
   },
   {
     "label": "List TODOs (JSON)",
     "command": "tt",
-    "args": ["scan", "--json", "$ZED_WORKTREE_ROOT"],
-    "reveal": "always",
+    "args": [
+      "scan",
+      "--json",
+      "$ZED_WORKTREE_ROOT"
+    ],
+    "reveal": "always"
   },
   {
     "label": "List TODOs by tag",
     "command": "tt",
-    "args": ["scan", "$ZED_WORKTREE_ROOT", "--tags", "TODO,FIXME,BUG"],
-    "reveal": "always",
-  },
+    "args": [
+      "scan",
+      "$ZED_WORKTREE_ROOT",
+      "--tags",
+      "TODO,FIXME,BUG"
+    ],
+    "reveal": "always"
+  }
 ]

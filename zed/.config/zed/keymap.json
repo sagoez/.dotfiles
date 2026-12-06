@@ -29,12 +29,6 @@
       "space n t": "workspace::ToggleLeftDock",
       "space s": "editor::SelectAllMatches",
       "ctrl-c": ["pane::CloseActiveItem", { "save_intent": "save_all" }],
-      "/": [
-        "buffer_search::Deploy",
-        {
-          "replace_enabled": false,
-        },
-      ],
     },
   },
   {

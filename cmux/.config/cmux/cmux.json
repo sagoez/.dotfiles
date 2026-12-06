@@ -42,6 +42,7 @@
 
   // Shortcuts mirror kitty's ctrl+shift (kitty_mod) bindings:
   //   kitty_mod+enter -> new pane in current "tab" -> splitDown
+  //   kitty_mod+space -> (kitty opens nvim here)  -> splitRight
   //   kitty_mod+t     -> new kitty tab           -> newSurface
   //   kitty_mod+n     -> new OS window           -> newWindow
   //   kitty_mod+f     -> fzf scrollback overlay  -> find
@@ -51,6 +52,7 @@
   "shortcuts": {
     "bindings": {
       "splitDown":   "ctrl+shift+enter",
+      "splitRight":  "ctrl+shift+space",
       "newSurface":  "ctrl+shift+t",
       "newWindow":   "ctrl+shift+n",
       "find":        "ctrl+shift+f",

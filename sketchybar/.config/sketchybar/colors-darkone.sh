@@ -1,0 +1,6 @@
+BAR=0xff2d353b
+ITEM_BG=0xff343f44
+TEXT=0xffd3c6aa
+MUTED=0xff9da9a0
+ACCENT=0xff7fbbb3
+ACCENT_TEXT=0xff2d353b

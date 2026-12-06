@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+SB=/opt/homebrew/bin/sketchybar
+AERO=/opt/homebrew/bin/aerospace
+DIR="$HOME/.config/sketchybar"
+FONT="$(cat "$HOME/.local/state/theme/font" 2>/dev/null || echo "DejaVuSansM Nerd Font")"
+
+source "$DIR/plugins/colors.sh"
+
+$SB --bar position=bottom height=28 color=$BAR y_offset=0 margin=0 \
+  padding_left=8 padding_right=8 shadow=off sticky=on display=main topmost=off
+
+$SB --default \
+  icon.font="$FONT:Regular:13.0" \
+  label.font="$FONT:Regular:13.0" \
+  icon.color=$TEXT label.color=$MUTED \
+  background.height=20 background.corner_radius=6 \
+  padding_left=2 padding_right=2 label.padding_left=8 label.padding_right=8
+
+$SB --add event aerospace_workspace_change
+
+focused="$($AERO list-workspaces --focused)"
+for ws in $($AERO list-workspaces --all); do
+  $SB --add item "space.$ws" left \
+    --set "space.$ws" label="$ws" icon.drawing=off \
+      script="$DIR/plugins/aerospace.sh" \
+      click_script="$AERO workspace $ws" \
+    --subscribe "space.$ws" aerospace_workspace_change front_app_switched system_woke
+done
+$SB --trigger aerospace_workspace_change FOCUSED="$focused"
+
+$SB --add item front_app left \
+  --set front_app icon.drawing=off label.color=$TEXT script="$DIR/plugins/front_app.sh" \
+  --subscribe front_app front_app_switched
+
+pill() {
+  $SB --add item "$1" right \
+    --set "$1" background.color=$ITEM_BG icon.color=$TEXT label.color=$TEXT \
+      icon.padding_left=8 icon.padding_right=0 label.padding_left=6 \
+      script="$DIR/plugins/$1.sh" "${@:2}"
+}
+
+pill volume click_script='open "x-apple.systempreferences:com.apple.Sound-Settings.extension"'
+$SB --subscribe volume volume_change
+pill memory icon=$'\xef\x87\x80' update_freq=15 click_script='open -a "Activity Monitor"'
+pill cpu icon=$'\xef\x8b\x9b' update_freq=5 click_script='open -a "Activity Monitor"'
+pill theme update_freq=30 click_script="$HOME/.local/bin/theme toggle"
+pill wifi label="↓0B ↑0B" update_freq=2 \
+  click_script='open "x-apple.systempreferences:com.apple.Network-Settings.extension"'
+$SB --set theme icon=$'\xef\x81\x82' label="$theme"
+
+$SB --update
