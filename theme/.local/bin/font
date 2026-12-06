@@ -8,6 +8,10 @@ kitty_font="$state_dir/kitty-font.conf"
 
 set_font() {
   local name="$1"
+  if [[ $name == *"'"* ]]; then
+    echo "font: names with a single quote are not supported" >&2
+    exit 1
+  fi
   local families
   families="$(fc-list : family | tr ',' '\n')"
   if ! grep -qxF "$name" <<< "$families"; then

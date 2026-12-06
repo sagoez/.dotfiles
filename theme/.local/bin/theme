@@ -11,7 +11,7 @@ set_theme() {
   local name="$1" dark=true
   [[ $name == daylight ]] && dark=false
 
-  mkdir -p "$state_dir"
+  mkdir -p "$state_dir" "$HOME/.cache/kitty"
   echo "$name" > "$state_dir/current"
 
   ln -sfn "$kitty_dir/$name.conf" "$state_dir/kitty-theme.conf"
@@ -34,7 +34,9 @@ set_theme() {
 
 case "${1:-status}" in
   daylight|darkone) set_theme "$1" ;;
-  toggle) [[ $current == daylight ]] && set_theme darkone || set_theme daylight ;;
+  toggle)
+    if [[ $current == daylight ]]; then set_theme darkone; else set_theme daylight; fi
+    ;;
   status) echo "$current" ;;
   *) echo "usage: theme daylight|darkone|toggle|status" >&2; exit 1 ;;
 esac

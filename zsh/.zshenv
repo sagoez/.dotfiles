@@ -37,5 +37,9 @@ export PATH="$HOME/.kstack/bin:$PATH"
 [[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
 
 if [[ "$(uname)" == "Darwin" ]]; then
-  export GITLAB_API_KEY="$(security find-generic-password -s gitlab-pat -a gitlab -w 2>/dev/null)"
+  if [[ -z "$GITLAB_API_KEY" ]]; then
+    _gitlab_key="$(security find-generic-password -s gitlab-pat -a gitlab -w 2>/dev/null)"
+    [[ -n "$_gitlab_key" ]] && export GITLAB_API_KEY="$_gitlab_key"
+    unset _gitlab_key
+  fi
 fi

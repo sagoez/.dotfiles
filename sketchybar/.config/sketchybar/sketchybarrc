@@ -41,8 +41,8 @@ pill() {
 
 pill volume click_script='open "x-apple.systempreferences:com.apple.Sound-Settings.extension"'
 $SB --subscribe volume volume_change
-pill memory icon=$'\uf1c0' update_freq=15 click_script='open -a "Activity Monitor"'
-pill cpu icon=$'\uf2db' update_freq=5 click_script='open -a "Activity Monitor"'
+pill memory icon=$'\xef\x87\x80' update_freq=15 click_script='open -a "Activity Monitor"'
+pill cpu icon=$'\xef\x8b\x9b' update_freq=5 click_script='open -a "Activity Monitor"'
 pill theme update_freq=30 click_script="$HOME/.local/bin/theme toggle"
 pill wifi label="↓0B ↑0B" update_freq=2 \
   click_script='open "x-apple.systempreferences:com.apple.Network-Settings.extension"'
