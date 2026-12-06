@@ -80,6 +80,13 @@ imap <C-p> <C-o>:action ParameterInfo<CR>
 nmap <leader>n :action GotoNextError<CR>
 nmap <leader>e <Action>(ShowErrorDescription)
 
+" reveal the current file in the Project tool window (the bullseye / select-opened-file)
+nmap <leader>nf :action SelectInProjectView<CR>
+
+" jump from the editor to a tool window (only fires while the editor has focus)
+nmap <C-w>p :action ActivateProjectToolWindow<CR>
+nmap <C-w>t :action ActivateTerminalToolWindow<CR>
+
 
 nmap <leader>ri :action Inline<CR>
 nmap <leader>rn :action RenameElement<CR>
@@ -92,4 +99,3 @@ nmap <leader>ro :action OptimizeImports<CR>
 nmap <leader>rG :action Generate<CR>
 
 nmap <leader>f  :action ReformatCode<CR>
-

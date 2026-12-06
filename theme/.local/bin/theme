@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+state_dir="$HOME/.config/theme"
+kitty_dir="$HOME/.dotfiles/kitty/.config/kitty"
+current="$(cat "$state_dir/current" 2>/dev/null || echo darkone)"
+
+set_theme() {
+  local name="$1" dark=true
+  [[ $name == daylight ]] && dark=false
+
+  echo "$name" > "$state_dir/current"
+
+  ln -sfn "$name.conf" "$kitty_dir/current-theme.conf"
+  local sock
+  shopt -s nullglob
+  for sock in "$HOME"/.cache/kitty/sock-*; do
+    /Applications/kitty.app/Contents/MacOS/kitten @ --to "unix:$sock" set-colors --all --configured "$kitty_dir/current-theme.conf" || true
+  done
+
+  /opt/homebrew/bin/sketchybar --reload 2>/dev/null || true
+
+  osascript -e "tell application \"System Events\" to tell appearance preferences to set dark mode to $dark"
+
+  # Optional wallpaper: drop ~/.config/theme/wallpaper-<name>.png to enable.
+  local wp="$state_dir/wallpaper-$name.png"
+  if [[ -f $wp ]]; then
+    osascript -e "tell application \"System Events\" to tell every desktop to set picture to POSIX file \"$wp\""
+  fi
+}
+
+case "${1:-status}" in
+  daylight|darkone) set_theme "$1" ;;
+  toggle) [[ $current == daylight ]] && set_theme darkone || set_theme daylight ;;
+  status) echo "$current" ;;
+  *) echo "usage: theme daylight|darkone|toggle|status" >&2; exit 1 ;;
+esac

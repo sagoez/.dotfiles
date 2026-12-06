@@ -1,11 +1,25 @@
 {
+  "default_open_behavior": "new_window",
+  "cli_default_open_behavior": "new_window",
   "agent_servers": {
     "codex-acp": {
+      "default_config_options": {
+        "reasoning_effort": "medium",
+        "model": "gpt-5.6-terra"
+      },
       "type": "registry",
     },
     "claude-acp": {
+      "default_config_options": {
+        "model": "sonnet",
+        "fast": false,
+        "mode": "auto",
+        "effort": "xhigh",
+      },
       "favorite_config_option_values": {
+        "effort": ["xhigh"],
         "mode": ["plan"],
+        "model": ["default"],
       },
       "type": "registry",
     },
@@ -24,7 +38,7 @@
   },
   "code_lens": "on",
   "icon_theme": {
-    "mode": "dark",
+    "mode": "system",
     "light": "Zed (Default)",
     "dark": "Zed (Default)",
   },
@@ -38,9 +52,9 @@
   "show_edit_predictions": false,
   "colorize_brackets": true,
   "theme": {
-    "mode": "dark",
-    "light": "Nord Light",
-    "dark": "Nord Dark",
+    "mode": "light",
+    "light": "Catppuccin Latte",
+    "dark": "Kanagawa Wave",
   },
   "collaboration_panel": {
     "dock": "left",
@@ -62,9 +76,9 @@
     "show_nav_history_buttons": false,
   },
   "vim_mode": true,
-  "ui_font_size": 14,
-  "buffer_font_size": 14,
-  "buffer_font_family": "DejaVuSansM Nerd Font Mono",
+  "ui_font_size": 18,
+  "buffer_font_size": 18,
+  "buffer_font_family": "DejaVuSansM Nerd Font",
   "relative_line_numbers": "enabled",
   "cursor_blink": true,
   "base_keymap": "VSCode",
@@ -91,8 +105,8 @@
   },
   "buffer_line_height": "standard",
   "terminal": {
-    "font_family": "DejaVuSansM Nerd Font Mono",
-    "font_size": 12,
+    "font_family": "DejaVuSansM Nerd Font",
+    "font_size": 18,
     "line_height": "standard",
     "copy_on_select": true,
   },
@@ -114,7 +128,7 @@
   "show_whitespaces": "selection",
   "autosave": "on_focus_change",
   "confirm_quit": true,
-  "restore_on_startup": "last_workspace",
+  "restore_on_startup": "launchpad",
   "use_autoclose": true,
   "use_auto_surround": true,
   "show_completions_on_input": true,
@@ -181,6 +195,12 @@
       "preferred_line_length": 80,
       "remove_trailing_whitespace_on_save": false,
       "format_on_save": "off",
+    },
+    "C++": {
+      "language_servers": ["clangd"],
+    },
+    "YAML": {
+      "formatter": "language_server",
     },
   },
   "lsp": {

@@ -4,10 +4,19 @@ require("config.remote_clipboard").setup()
 -- Add any additional options here
 vim.opt.relativenumber = false
 
-if vim.g.neovide then
-  vim.o.guifont = "JetBrainsMono Nerd Font:h12"
-end
-
 -- Use bacon-ls for Rust diagnostics instead of rust-analyzer's checkOnSave.
 -- Must be set BEFORE the lang.rust extra loads, so it lives here in options.
 vim.g.lazyvim_rust_diagnostics = "bacon-ls"
+
+if vim.g.neovide then
+  -- The macOS `font` script writes ~/.config/theme/font; Omarchy has no such file.
+  vim.o.guifont = "JetBrainsMono Nerd Font:h12"
+  local f = io.open(vim.fn.expand("~/.config/theme/font"))
+  if f then
+    local family = f:read("*l")
+    f:close()
+    if family and family ~= "" then
+      vim.o.guifont = family:gsub(" ", "\\ ") .. ":h14"
+    end
+  end
+end

@@ -1,4 +1,5 @@
 tap "derailed/k9s"
+tap "felixkratz/formulae"
 tap "filosottile/musl-cross"
 tap "homebrew/bundle"
 tap "homebrew/services"
@@ -84,7 +85,11 @@ brew "filosottile/musl-cross/musl-cross"
 brew "int128/kubelogin/kubelogin"
 # Prompt theme engine for any shell
 brew "jandedobbeleer/oh-my-posh/oh-my-posh", link: false
-# AeroSpace is an i3-like tiling window manager for macOS
+# Customizable macOS status bar
+brew "felixkratz/formulae/sketchybar"
+# Colored borders around windows (JankyBorders)
+brew "felixkratz/formulae/borders"
+# AeroSpace is a tiling window manager for macOS
 cask "aerospace"
 # Set of tools to manage resources and applications hosted on Google Cloud
 cask "gcloud-cli"

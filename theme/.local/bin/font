@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+state="$HOME/.config/theme/font"
+kitty_font="$HOME/.dotfiles/kitty/.config/kitty/font.conf"
+
+set_font() {
+  local name="$1"
+  local families
+  families="$(fc-list : family | tr ',' '\n')"
+  if ! grep -qxF "$name" <<< "$families"; then
+    echo "font: '$name' is not installed (see: font list)" >&2
+    exit 1
+  fi
+
+  local kitty_name="$name"
+  if grep -qxF "$name Mono" <<< "$families"; then
+    kitty_name="$name Mono"
+  fi
+
+  echo "$name" > "$state"
+  echo "font_family family='$kitty_name'" > "$kitty_font"
+
+  local sock reached=0
+  shopt -s nullglob
+  for sock in "$HOME"/.cache/kitty/sock-*; do
+    /Applications/kitty.app/Contents/MacOS/kitten @ --to "unix:$sock" load-config --override "font_family=family='$kitty_name'" && reached=$((reached + 1)) || true
+  done
+  echo "kitty font: $kitty_name"
+  echo "kitty sockets: $reached"
+
+  /opt/homebrew/bin/sketchybar --reload 2>/dev/null || true
+}
+
+case "${1:-current}" in
+  list)
+    fc-list : family | tr ',' '\n' | grep -i 'nerd font$' | sort -u
+    ;;
+  current) cat "$state" ;;
+  set)
+    [[ $# -ge 2 ]] || { echo "usage: font set \"<family>\"" >&2; exit 1; }
+    set_font "$2"
+    ;;
+  *) echo "usage: font list|current|set \"<family>\"" >&2; exit 1 ;;
+esac

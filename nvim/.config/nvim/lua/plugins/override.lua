@@ -5,17 +5,16 @@
 -- To disable a default in any of these specs, add e.g. `{ "<leader>sg", false }`.
 
 return {
+  {
+    "folke/noice.nvim",
+    cond = function()
+      return not vim.g.neovide
+    end,
+  },
+
   -- Search: snacks picker -------------------------------------------------
   {
     "folke/snacks.nvim",
-    keys = {
-      { "<leader>lg", LazyVim.pick("live_grep"), desc = "Grep (Root Dir)" },
-      -- Disable the standalone <leader>n (Notification History) so <leader>n
-      -- becomes a pure prefix and <leader>nt / <leader>nf work without delay.
-      { "<leader>n", false },
-      -- Notification History moved onto the freed-up <leader>n prefix.
-      { "<leader>nh", function() Snacks.picker.notifications() end, desc = "Notification History" },
-    },
     opts = {
       picker = {
         sources = {
@@ -23,9 +22,18 @@ return {
           -- here, and `~/projects` is not `~/Projects` on a case-sensitive FS,
           -- so the scan found nothing and the list was only the git roots of
           -- :oldfiles - repos vanished as their files aged out.
-          projects = { dev = { "~/Work", "~/Work/starter", "~/Projects" } },
+          -- ~/Developer/Work is macOS, the rest are Linux.
+          projects = { dev = { "~/Developer/Work", "~/Work", "~/Work/starter", "~/Projects" } },
         },
       },
+    },
+    keys = {
+      { "<leader>lg", LazyVim.pick("live_grep"), desc = "Grep (Root Dir)" },
+      -- Disable the standalone <leader>n (Notification History) so <leader>n
+      -- becomes a pure prefix and <leader>nt / <leader>nf work without delay.
+      { "<leader>n", false },
+      -- Notification History moved onto the freed-up <leader>n prefix.
+      { "<leader>nh", function() Snacks.picker.notifications() end, desc = "Notification History" },
     },
   },
 
