@@ -3,7 +3,7 @@ if vim.fn.has("mac") == 0 then
   return {}
 end
 
-local state_file = vim.fn.expand("~/.config/theme/current")
+local state_file = vim.fn.expand("~/.local/state/theme/current")
 
 local function read_theme()
   local f = io.open(state_file)

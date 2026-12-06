@@ -1,21 +1,24 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-state_dir="$HOME/.config/theme"
-kitty_dir="$HOME/.dotfiles/kitty/.config/kitty"
+# Runtime state lives outside the repo so switching never dirties ~/.dotfiles.
+state_dir="$HOME/.local/state/theme"
+wallpaper_dir="$HOME/.config/theme"
+kitty_dir="$HOME/.config/kitty"
 current="$(cat "$state_dir/current" 2>/dev/null || echo darkone)"
 
 set_theme() {
   local name="$1" dark=true
   [[ $name == daylight ]] && dark=false
 
+  mkdir -p "$state_dir"
   echo "$name" > "$state_dir/current"
 
-  ln -sfn "$name.conf" "$kitty_dir/current-theme.conf"
+  ln -sfn "$kitty_dir/$name.conf" "$state_dir/kitty-theme.conf"
   local sock
   shopt -s nullglob
   for sock in "$HOME"/.cache/kitty/sock-*; do
-    /Applications/kitty.app/Contents/MacOS/kitten @ --to "unix:$sock" set-colors --all --configured "$kitty_dir/current-theme.conf" || true
+    /Applications/kitty.app/Contents/MacOS/kitten @ --to "unix:$sock" set-colors --all --configured "$state_dir/kitty-theme.conf" || true
   done
 
   /opt/homebrew/bin/sketchybar --reload 2>/dev/null || true
@@ -23,7 +26,7 @@ set_theme() {
   osascript -e "tell application \"System Events\" to tell appearance preferences to set dark mode to $dark"
 
   # Optional wallpaper: drop ~/.config/theme/wallpaper-<name>.png to enable.
-  local wp="$state_dir/wallpaper-$name.png"
+  local wp="$wallpaper_dir/wallpaper-$name.png"
   if [[ -f $wp ]]; then
     osascript -e "tell application \"System Events\" to tell every desktop to set picture to POSIX file \"$wp\""
   fi

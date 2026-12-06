@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-state="$HOME/.config/theme/font"
-kitty_font="$HOME/.dotfiles/kitty/.config/kitty/font.conf"
+# Runtime state lives outside the repo so changing the font never dirties ~/.dotfiles.
+state_dir="$HOME/.local/state/theme"
+state="$state_dir/font"
+kitty_font="$state_dir/kitty-font.conf"
 
 set_font() {
   local name="$1"
@@ -18,6 +20,7 @@ set_font() {
     kitty_name="$name Mono"
   fi
 
+  mkdir -p "$state_dir"
   echo "$name" > "$state"
   echo "font_family family='$kitty_name'" > "$kitty_font"
 
@@ -36,7 +39,7 @@ case "${1:-current}" in
   list)
     fc-list : family | tr ',' '\n' | grep -i 'nerd font$' | sort -u
     ;;
-  current) cat "$state" ;;
+  current) cat "$state" 2>/dev/null || echo "not set (see: font set)" ;;
   set)
     [[ $# -ge 2 ]] || { echo "usage: font set \"<family>\"" >&2; exit 1; }
     set_font "$2"

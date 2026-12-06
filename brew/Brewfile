@@ -89,8 +89,14 @@ brew "jandedobbeleer/oh-my-posh/oh-my-posh", link: false
 brew "felixkratz/formulae/sketchybar"
 # Colored borders around windows (JankyBorders)
 brew "felixkratz/formulae/borders"
+# Font listing (fc-list), used by the `font` script
+brew "fontconfig"
 # AeroSpace is a tiling window manager for macOS
 cask "aerospace"
+# GPU-based terminal emulator, themed by the `theme` and `font` scripts
+cask "kitty"
+# Neovim GUI
+cask "neovide"
 # Set of tools to manage resources and applications hosted on Google Cloud
 cask "gcloud-cli"
 # Open-source keystroke visualiser

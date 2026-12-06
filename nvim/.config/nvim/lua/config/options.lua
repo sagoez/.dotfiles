@@ -9,9 +9,9 @@ vim.opt.relativenumber = false
 vim.g.lazyvim_rust_diagnostics = "bacon-ls"
 
 if vim.g.neovide then
-  -- The macOS `font` script writes ~/.config/theme/font; Omarchy has no such file.
+  -- The macOS `font` script writes ~/.local/state/theme/font; Omarchy has no such file.
   vim.o.guifont = "JetBrainsMono Nerd Font:h12"
-  local f = io.open(vim.fn.expand("~/.config/theme/font"))
+  local f = io.open(vim.fn.expand("~/.local/state/theme/font"))
   if f then
     local family = f:read("*l")
     f:close()

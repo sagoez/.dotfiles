@@ -2,7 +2,7 @@
 SB=/opt/homebrew/bin/sketchybar
 AERO=/opt/homebrew/bin/aerospace
 DIR="$HOME/.config/sketchybar"
-FONT="$(cat "$HOME/.config/theme/font" 2>/dev/null || echo "DejaVuSansM Nerd Font")"
+FONT="$(cat "$HOME/.local/state/theme/font" 2>/dev/null || echo "DejaVuSansM Nerd Font")"
 
 source "$DIR/plugins/colors.sh"
 
